@@ -5,7 +5,6 @@ describe('shortcutSettingsUrl', () => {
   it('opens the shortcut page of each Chromium browser', () => {
     expect(shortcutSettingsUrl('chrome')).toBe('chrome://extensions/shortcuts');
     expect(shortcutSettingsUrl('edge')).toBe('edge://extensions/shortcuts');
-    expect(shortcutSettingsUrl('opera')).toBe('opera://extensions/shortcuts');
   });
 
   it('falls back to the Chrome page for an unknown or missing browser', () => {

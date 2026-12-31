@@ -33,7 +33,7 @@ Xpather makes **zero** network requests. There is no analytics endpoint, no CDN,
 | Permission | Why it's needed |
 |------------|-----------------|
 | `activeTab` | Access the current tab's DOM when you activate the picker or evaluate an XPath |
-| `scripting` | Inject the content script on demand (Chrome/Edge/Opera) |
+| `scripting` | Inject the content script on demand (Chrome/Edge) |
 | `webNavigation` | Detect page navigation to reset picker state |
 | `sidePanel` | Open the side panel UI (Chrome/Edge) |
 

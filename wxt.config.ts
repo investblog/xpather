@@ -53,7 +53,7 @@ export default defineConfig({
       'activeTab',
       'scripting',
       'webNavigation',
-      ...(browser !== 'firefox' && browser !== 'opera' ? (['sidePanel'] as const) : []),
+      ...(browser !== 'firefox' ? (['sidePanel'] as const) : []),
     ],
 
     commands: {
@@ -63,12 +63,11 @@ export default defineConfig({
       },
     },
 
-    ...(browser !== 'firefox' &&
-      browser !== 'opera' && {
-        side_panel: {
-          default_path: 'popup.html?sidepanel=1',
-        },
-      }),
+    ...(browser !== 'firefox' && {
+      side_panel: {
+        default_path: 'popup.html?sidepanel=1',
+      },
+    }),
 
     content_security_policy: {
       extension_pages: "script-src 'self'; object-src 'self'",
@@ -87,18 +86,6 @@ export default defineConfig({
 
     ...(browser === 'edge' && {
       minimum_chrome_version: '116',
-    }),
-
-    ...(browser === 'opera' && {
-      minimum_chrome_version: '116',
-      sidebar_action: {
-        default_panel: 'popup.html?sidepanel=1',
-        default_title: '__MSG_EXTENSION_NAME__',
-        default_icon: {
-          16: 'icons/16.png',
-          32: 'icons/32.png',
-        },
-      },
     }),
 
     ...(browser === 'firefox' && {

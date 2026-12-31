@@ -20,7 +20,6 @@ const STORES: Record<string, StoreInfo | null> = {
     icon: 'icons/edge.svg',
     label: 'Edge Add-ons',
   },
-  opera: null,
 };
 
 export function getStoreInfo(): StoreInfo | null {

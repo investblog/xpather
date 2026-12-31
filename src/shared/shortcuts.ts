@@ -4,7 +4,6 @@ export const PICKER_COMMAND = 'toggle-picker';
 const SHORTCUT_PAGES: Record<string, string> = {
   chrome: 'chrome://extensions/shortcuts',
   edge: 'edge://extensions/shortcuts',
-  opera: 'opera://extensions/shortcuts',
 };
 
 export function shortcutSettingsUrl(browserName: string | undefined): string {
