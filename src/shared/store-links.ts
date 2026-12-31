@@ -6,17 +6,17 @@ interface StoreInfo {
 
 const STORES: Record<string, StoreInfo | null> = {
   chrome: {
-    url: '', // TBD after store submission
+    url: 'https://chromewebstore.google.com/detail/xpather/ahmohplecnjmjmcjmejilkeahddegpme',
     icon: 'icons/chrome.svg',
     label: 'Chrome Web Store',
   },
   firefox: {
-    url: '', // TBD after store submission
+    url: 'https://addons.mozilla.org/firefox/addon/xpather/',
     icon: 'icons/mozilla.svg',
     label: 'Firefox Add-ons',
   },
   edge: {
-    url: '', // TBD after store submission
+    url: 'https://microsoftedge.microsoft.com/addons/detail/xpather/cbfmhcjjljnkcpokgphjicdbfcecbijh',
     icon: 'icons/edge.svg',
     label: 'Edge Add-ons',
   },
