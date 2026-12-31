@@ -99,6 +99,41 @@ body.sidepanel .popup__variants {
   padding: 0;
 }
 
+/* Picker shortcut: the bound key, or a call to set one; opens the browser's shortcut settings */
+.shortcut-chip {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-family: 'Consolas', 'Menlo', monospace;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.shortcut-chip:empty {
+  display: none;
+}
+
+.shortcut-chip:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.shortcut-chip:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 1px;
+}
+
+.shortcut-chip--unset {
+  border-style: dashed;
+  color: var(--accent);
+  font-family: inherit;
+}
+
 /* --- Input section --- */
 
 .popup__input-section {

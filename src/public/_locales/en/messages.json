@@ -129,5 +129,20 @@
   },
   "PICKER_TOAST": {
     "message": "Hold Alt + hover to highlight / Alt + click to select / Esc to cancel"
+  },
+  "SHORTCUT_NOT_SET": {
+    "message": "Set shortcut"
+  },
+  "SHORTCUT_CHANGE": {
+    "message": "Picker shortcut: $KEY$. Click to change it in the browser settings",
+    "placeholders": {
+      "key": { "content": "$1", "example": "Ctrl+Shift+X" }
+    }
+  },
+  "SHORTCUT_SET": {
+    "message": "No picker shortcut (the default may be taken by another extension). Click to set one in the browser settings"
+  },
+  "SHORTCUT_OPEN_FAILED": {
+    "message": "Could not open the settings. Set the shortcut on the browser's extension shortcuts page"
   }
 }

@@ -1,6 +1,7 @@
 import { COPY_FLASH_MS, DEBOUNCE_MS } from '@shared/constants';
 import { brandIcon, logoIcon, svgIcon } from '@shared/icons';
 import type { ExtensionMessage, StateCurrentMessage, XPathResultMessage } from '@shared/messaging/protocol';
+import { getPickerShortcut, openShortcutSettings } from '@shared/shortcuts';
 import { getStoreInfo } from '@shared/store-links';
 import { cycleTheme, initTheme } from '@shared/theme';
 import type { SerializedNode, XPathVariant } from '@shared/types';
@@ -63,6 +64,7 @@ const resultTree = document.getElementById('result-tree') as HTMLElement;
 const errorMessage = document.getElementById('error-message') as HTMLElement;
 const variantsSection = document.getElementById('variants-section') as HTMLElement;
 const variantList = document.getElementById('variant-list') as HTMLElement;
+const btnShortcut = document.getElementById('btn-shortcut') as HTMLButtonElement;
 const btnPick = document.getElementById('btn-pick') as HTMLButtonElement;
 const btnTheme = document.getElementById('btn-theme') as HTMLButtonElement;
 const btnPin = document.getElementById('btn-pin') as HTMLButtonElement;
@@ -90,6 +92,28 @@ if (storeInfo) {
 linkGithub.href = GITHUB_URL;
 linkGithub.appendChild(brandIcon('github', 14));
 linkSponsor.appendChild(brandIcon('301', 14));
+
+// --- Picker shortcut: show the bound key, open the browser's settings to change it ---
+async function renderShortcut(): Promise<void> {
+  const shortcut = await getPickerShortcut();
+  btnShortcut.textContent = shortcut || getMessage('SHORTCUT_NOT_SET');
+  btnShortcut.classList.toggle('shortcut-chip--unset', !shortcut);
+  const title = shortcut ? getMessage('SHORTCUT_CHANGE', shortcut) : getMessage('SHORTCUT_SET');
+  btnShortcut.title = title;
+  btnShortcut.setAttribute('aria-label', title);
+}
+
+btnShortcut.addEventListener('click', () => {
+  void openShortcutSettings().catch(() => {
+    btnShortcut.title = getMessage('SHORTCUT_OPEN_FAILED');
+  });
+});
+// The side panel stays open while the user changes the key in the browser's settings.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') void renderShortcut();
+});
+window.addEventListener('focus', () => void renderShortcut());
+void renderShortcut();
 
 // --- Side panel layout ---
 if (isSidePanel) {
@@ -250,7 +274,7 @@ function renderVariants(variants: XPathVariant[]): void {
 
     const badge = document.createElement('span');
     badge.className = 'variant-list__badge';
-    badge.textContent = String(variant.matchCount);
+    badge.textContent = variant.truncated ? `${variant.matchCount}+` : String(variant.matchCount);
     if (variant.matchCount === 1) badge.classList.add('badge--unique');
 
     li.appendChild(strategySpan);
