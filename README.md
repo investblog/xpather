@@ -14,9 +14,9 @@ Find, generate and test XPath expressions. Browser extension with smart variants
 ## Features
 
 - **Element picker** — hold Alt + hover to highlight, Alt + click to capture. Works without blocking page interactions
-- **7 generation strategies** — by ID, data-* attributes, aria/name/role, text content, class, shortest unique path, absolute path
-- **Smart ranking** — best variant marked automatically, duplicates removed, max 8 variants capped at 2 per strategy
-- **Live evaluation** — type any XPath, see match count and highlighted results in real time
+- **7 generation strategies** — by ID, data-* attributes, aria/name/role, text content, class, optimized unique path, absolute path
+- **Match counts and a star** — variants are listed in a fixed strategy order, each with its match count; the first variant with a single match is starred. Duplicates removed, max 8 variants capped at 2 per strategy
+- **Live evaluation** — type an XPath expression, see match count and highlighted results in real time
 - **Side panel mode** — pin to side panel for continuous workflow without popup closing
 - **Result preview** — first match summary with node description, expandable result tree
 - **Dark & light theme** — follows system preference or toggle manually
@@ -26,7 +26,7 @@ Find, generate and test XPath expressions. Browser extension with smart variants
 
 Click the toolbar icon or use the keyboard shortcut — Xpather opens as a popup or side panel. Type an XPath expression to evaluate it against the current page, or use the element picker to generate variants automatically.
 
-The picker activates with Alt + hover to highlight elements and Alt + click to select. Generated XPath variants are ranked by specificity — unique matches are marked as best. Click any variant to copy and evaluate.
+Once the picker is on, Alt + hover highlights elements and Alt + click selects one. Generated XPath variants are listed in a fixed strategy order, each with its match count — the first variant with a single match is starred. Click any variant to copy and evaluate.
 
 Everything runs locally. No data is stored, transmitted, or logged.
 
