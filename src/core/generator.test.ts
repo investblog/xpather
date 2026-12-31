@@ -1,3 +1,4 @@
+import { MAX_RESULTS } from '@shared/constants';
 import { describe, expect, it } from 'vitest';
 import { generateVariants } from './generator';
 
@@ -123,5 +124,17 @@ describe('generateVariants', () => {
       expect(typeof v.matchCount).toBe('number');
       expect(v.matchCount).toBeGreaterThanOrEqual(0);
     }
+  });
+
+  it('flags a variant whose match count hit the MAX_RESULTS cap', () => {
+    document.body.innerHTML = '<li class="row">x</li>'.repeat(MAX_RESULTS + 5);
+    const el = document.querySelectorAll('li')[3];
+    const variants = generateVariants(el, document);
+
+    const classVariant = variants.find((v) => v.strategy === 'class');
+    expect(classVariant?.matchCount).toBe(MAX_RESULTS);
+    expect(classVariant?.truncated).toBe(true);
+    const absolute = variants.find((v) => v.strategy === 'absolute');
+    expect(absolute?.truncated).toBe(false);
   });
 });

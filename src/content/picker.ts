@@ -3,6 +3,8 @@ import type { XPathVariant } from '@shared/types';
 
 let active = false;
 let currentHighlight: HTMLElement | null = null;
+// The highlighted element's own inline outline, restored on clear so the page DOM is left as it was.
+let savedOutline = { outline: '', outlineOffset: '', hadStyleAttr: false };
 let onPick: ((variants: XPathVariant[]) => void) | null = null;
 let toastEl: HTMLElement | null = null;
 let toastTimer = 0;
@@ -63,6 +65,11 @@ function handleMouseMove(e: MouseEvent): void {
 
   clearPickerHighlight();
   currentHighlight = target;
+  savedOutline = {
+    outline: target.style.outline,
+    outlineOffset: target.style.outlineOffset,
+    hadStyleAttr: target.hasAttribute('style'),
+  };
   target.setAttribute(HIGHLIGHT_ATTR, '1');
   target.style.outline = HIGHLIGHT_STYLE;
   target.style.outlineOffset = '-1px';
@@ -103,8 +110,11 @@ function handleKeyUp(e: KeyboardEvent): void {
 
 function clearPickerHighlight(): void {
   if (currentHighlight) {
-    currentHighlight.style.outline = '';
-    currentHighlight.style.outlineOffset = '';
+    currentHighlight.style.outline = savedOutline.outline;
+    currentHighlight.style.outlineOffset = savedOutline.outlineOffset;
+    if (!savedOutline.hadStyleAttr && currentHighlight.getAttribute('style') === '') {
+      currentHighlight.removeAttribute('style');
+    }
     currentHighlight.removeAttribute(HIGHLIGHT_ATTR);
     currentHighlight = null;
   }

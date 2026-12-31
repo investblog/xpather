@@ -41,6 +41,7 @@ export function generateVariants(element: Element, doc: Document = document): XP
         xpath,
         strategy,
         matchCount: result.count,
+        truncated: result.truncated,
         label: `STRATEGY_${strategy.toUpperCase().replace('-', '_')}`,
       });
       count++;

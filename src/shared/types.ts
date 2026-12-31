@@ -4,6 +4,8 @@ export interface XPathVariant {
   xpath: string;
   strategy: Strategy;
   matchCount: number;
+  /** matchCount stopped at MAX_RESULTS; the real count is higher. */
+  truncated?: boolean;
   label: string;
 }
 
