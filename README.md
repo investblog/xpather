@@ -17,6 +17,7 @@ Find, generate and test XPath expressions. Browser extension with smart variants
 - **7 generation strategies** — by ID, data-* attributes, aria/name/role, text content, class, optimized unique path, absolute path
 - **Match counts and a star** — variants are listed in a fixed strategy order, each with its match count; the first variant with a single match is starred. Duplicates removed, max 8 variants capped at 2 per strategy
 - **Live evaluation** — type an XPath expression, see match count and highlighted results in real time
+- **Picker shortcut** — Ctrl+Shift+X by default (Cmd+Shift+X on Mac). The panel header shows the current key, or "Set shortcut" if another extension already took it; click it to change the key in the browser's shortcut settings
 - **Side panel mode** — pin to side panel for continuous workflow without popup closing
 - **Result preview** — first match summary with node description, expandable result tree
 - **Dark & light theme** — follows system preference or toggle manually
@@ -24,7 +25,7 @@ Find, generate and test XPath expressions. Browser extension with smart variants
 
 ## How it works
 
-Click the toolbar icon or use the keyboard shortcut — Xpather opens as a popup or side panel. Type an XPath expression to evaluate it against the current page, or use the element picker to generate variants automatically.
+Click the toolbar icon — Xpather opens as a popup, and can be pinned to the side panel. The picker shortcut toggles the element picker on the current page. Type an XPath expression to evaluate it against the current page, or use the element picker to generate variants automatically.
 
 Once the picker is on, Alt + hover highlights elements and Alt + click selects one. Generated XPath variants are listed in a fixed strategy order, each with its match count — the first variant with a single match is starred. Click any variant to copy and evaluate.
 

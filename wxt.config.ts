@@ -46,7 +46,7 @@ export default defineConfig({
   manifest: ({ browser }) => ({
     name: '__MSG_EXTENSION_NAME__',
     description: '__MSG_EXTENSION_DESCRIPTION__',
-    version: '1.0.0',
+    version: '1.1.0',
     default_locale: 'en',
 
     permissions: [
